@@ -1,3 +1,11 @@
+# Rocket Snail v0.2.11
+
+- 읽음이 확인된 일반 알림은 이전 메시지를 다 불러올 때까지 기다리지 않고 정리합니다.
+- 일반 알림에도 **직접 확인 완료**를 추가했습니다. 알림만 최근 정리로 옮기며 Rocket.Chat 원본과 읽음 상태는 바꾸지 않습니다.
+- Windows x64: ZIP 전체를 새 폴더에 압축 해제하고 RocketPet.exe를 실행하세요.
+
+---
+
 # Rocket Snail v0.2.10 — GitHub 새 버전 알림
 
 Windows x64용 사전 공개 테스트 버전입니다. ZIP 전체를 새 폴더에 풀고 RocketPet.exe를 실행하세요.

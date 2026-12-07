@@ -42,3 +42,12 @@ test('REST snapshot cannot overwrite a newer realtime subscription update',async
  client.acceptSubscription('updated',latest);release({update:[{rid:'room',tunread:[],t:'c'}]});await polling;
  assert.equal(client.subs.room,latest);assert.equal(observations.at(-1),latest);
 });
+
+test('verified room reads are applied before slower history backfill',async()=>{
+ const sub={rid:'room',t:'c',ls:{$date:5000}};
+ const calls=[],store={data:{settings:{defaultMode:'all',rooms:{}}},observeThreadReads:()=>{},reconcile:(subs,decide)=>{calls.push(decide({ts:{$date:1000}},subs.room));}};
+ const client=new RocketClient(store,()=>'',{});client.running=true;
+ client.api=async endpoint=>endpoint==='rooms.get'?{update:[{_id:'room',t:'c'}]}:{update:[sub]};
+ client.backfill=async()=>{assert.deepEqual(calls,['archive']);return true;};
+ await client.sync();assert.deepEqual(calls,['archive','archive']);
+});

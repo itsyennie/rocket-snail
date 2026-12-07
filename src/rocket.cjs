@@ -45,7 +45,7 @@ class RocketClient extends EventEmitter {
         const room=roomById[sub.rid]||sub;
         this.rooms[sub.rid]={rid:sub.rid,t:room.t||sub.t,name:sub.name||room.name||sub.rid,displayName:sub.fname||room.fname||sub.name||room.name||sub.rid};
       }
-      this.store.observeThreadReads(this.subs);this.subscribeRooms();this.emit('change');
+      this.store.observeThreadReads(this.subs);this.store.reconcile(this.subs,readDecision);this.subscribeRooms();this.emit('change');
       for(const room of Object.values(this.rooms)) {
         const mode=this.settings.rooms?.[room.rid]?.mode||(room.t==='d'?this.settings.dmMode:this.settings.defaultMode);
         if(mode==='ignore'||!['c','p','d'].includes(room.t))continue;
